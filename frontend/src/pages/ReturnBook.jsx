@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
 import "../App.css";
 
@@ -6,9 +6,10 @@ export default function ReturnBook() {
   const [bookData, setBookData] = useState({
     studentName: "",
     bookName: "",
-    ISBN:0,
     returnDate: "",
   });
+
+  const [issuedBooks, setIssuedBooks] = useState([]);
 
   const [loading, setLoading] = useState(false);
 
@@ -19,27 +20,50 @@ export default function ReturnBook() {
     }));
   };
 
-  const formatReturnDate = (dateString) => {
-    if (!dateString) return null;
+  useEffect(() => {
+    const fetchBooks = async () => {
+      if (!bookData.studentName.trim()) {
+        setIssuedBooks([]);
+        return;
+      }
 
-    const [year, month, day] = dateString.split("-");
+      try {
+        const response = await axios.get(
+          `http://localhost:3000/books/issued/${bookData.studentName}`
+        );
+        console.log(response.data);
 
-    return Number(`${day}${month}${year}`);
-  };
+        setIssuedBooks(response.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    const timeout = setTimeout(fetchBooks, 500);
+
+    return () => clearTimeout(timeout);
+  }, [bookData.studentName]);
 
   const handleReturn = async () => {
     try {
       setLoading(true);
 
+      const [year, month, day] =
+        bookData.returnDate.split("-");
+
+      const formattedDate =
+        `${day}${month}${year}`;
+
       await axios.delete(
         "http://localhost:3000/books/issued",
         {
           data: {
-            studentName: bookData.studentName,
-            ISBN:bookData.ISBN,
-            returnDate: 
-              bookData.returnDate
-            ,
+            studentName:
+              bookData.studentName,
+            bookName:
+              bookData.bookName,
+            returnDate:
+              Number(formattedDate),
           },
         }
       );
@@ -51,13 +75,12 @@ export default function ReturnBook() {
         bookName: "",
         returnDate: "",
       });
+
+      setIssuedBooks([]);
     } catch (error) {
       console.error(error);
 
-      alert(
-        error.response?.data?.message ||
-          "Failed to return book"
-      );
+      alert("Failed to return book");
     } finally {
       setLoading(false);
     }
@@ -90,17 +113,28 @@ export default function ReturnBook() {
         <div className="return-row">
           <div className="return-form-group">
             <label className="return-label">
-              Book ISBN
+              Book
             </label>
 
-            <input
-              type="number"
-              name="ISBN"
-              value={bookData.ISBN}
+            <select
+              name="bookName"
+              value={bookData.bookName}
               onChange={handleChange}
               className="return-input"
-              placeholder="Enter book ISBN"
-            />
+            >
+              <option value="">
+                Select Book
+              </option>
+
+              {issuedBooks.map((book) => (
+                <option
+                  key={book._id}
+                  value={book.bookName}
+                >
+                  {book.bookName}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div className="return-form-group">
@@ -123,7 +157,9 @@ export default function ReturnBook() {
           onClick={handleReturn}
           disabled={loading}
         >
-          {loading ? "Returning..." : "Return"}
+          {loading
+            ? "Returning..."
+            : "Return"}
         </button>
       </div>
     </div>

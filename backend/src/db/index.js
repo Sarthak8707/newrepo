@@ -4,7 +4,7 @@ export const connectDB = async () => {
 
     try{
      
-    await mongoose.connect("mongodb+srv://anuj:Anuj1234@cluster0.8juosgb.mongodb.net/mydb");
+    await mongoose.connect("mongodb+srv://qwerty:pass1234@cluster0.kk6j87g.mongodb.net/mydb");
     
     console.log("MongoDB connected")
     }

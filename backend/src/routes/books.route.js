@@ -1,5 +1,5 @@
 import express from "express";
-import { addBookController, getAllBooksController, getAllIssuedBooksController, issueNewBookController, returnBookController } from "../controllers/books.controller.js";
+import { addBookController, getAllBooksController, getAllIssuedBooksController, getIssuedBooksofStudentController, issueNewBookController, returnBookController } from "../controllers/books.controller.js";
 
 const router = express.Router();
 
@@ -24,6 +24,9 @@ router.post("/issued", issueNewBookController);
 
 router.delete("/issued", returnBookController);
 
+// get issued books of student
+
+router.get("/issued/:studentName", getIssuedBooksofStudentController);
 
 
 export {router as booksRouter}

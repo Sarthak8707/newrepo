@@ -1,4 +1,4 @@
-import { addBookService, getAllBooksService, getAllIssuedBooksService, issueNewBookService, returnBookService } from "../services/books.service.js"
+import { addBookService, getAllBooksService, getAllIssuedBooksService, getIssuedBooksOfStudentService, issueNewBookService, returnBookService } from "../services/books.service.js"
 
 
 export const getAllBooksController = async (_, res ) => {
@@ -42,4 +42,20 @@ export const returnBookController = async (req, res) => {
     const result = await returnBookService({studentName, ISBN, returnDate});
     res.status(200).json({msg: "returned"});
 
+}
+
+export const getIssuedBooksofStudentController = async (req, res) => {
+
+    try{
+        const {studentName} = req.params;
+    const result = await getIssuedBooksOfStudentService({studentName});
+    res.status(200).json(result);
+    }
+    catch(err){
+        console.error(err);
+        res.status(500).json({
+      message: "Failed to fetch issued books",
+    });
+
+    }
 }

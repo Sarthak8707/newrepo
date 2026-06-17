@@ -41,3 +41,9 @@ export const returnBookService = async ({studentName, ISBN, returnDate}) => {
     issuedBook.returnDate = returnDate;
     await issuedBook.save();
 }
+
+export const getIssuedBooksOfStudentService = async ({studentName}) => {
+
+    const books = await Issuedbook.find({studentName, returned: false}).select("bookName");
+    return books;
+}
