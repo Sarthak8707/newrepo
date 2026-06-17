@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 
 import "../App.css";
@@ -84,6 +84,15 @@ export default function Login() {
                   {errorMessage}
                 </p>
               )}
+
+ <div className="auth-link-row">
+                <Link to ="/register"
+                  className="auth-link-button"
+                >
+                  New User? Register
+                </Link>
+              </div>
+
 
               <div className="auth-link-row">
                 <button

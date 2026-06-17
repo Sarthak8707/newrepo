@@ -29,17 +29,17 @@ export const getAllIssuedBooksController = async (_, res) => {
 
 export const issueNewBookController = async (req, res) => {
 
-    const {studentName, bookName, issuedDate} = req.body;
-    const result = await issueNewBookService({studentName, bookName, issueDate: issuedDate});
+    const {studentName, issuedDate,ISBN} = req.body;
+    console.log(req.body);
+    const result = await issueNewBookService({studentName, issueDate: issuedDate,ISBN});
     res.status(201).json({msg: "issued"});
 
 
 }
 
 export const returnBookController = async (req, res) => {
-
-    const {studentName, bookName, returnDate} = req.body;
-    const result = await returnBookService({studentName, bookName, returnDate});
+    const {studentName, ISBN, returnDate} = req.body;
+    const result = await returnBookService({studentName, ISBN, returnDate});
     res.status(200).json({msg: "returned"});
 
 }

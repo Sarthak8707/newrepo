@@ -25,19 +25,19 @@ export const getAllIssuedBooksService = async () => {
 }
 
 
-export const issueNewBookService = async ({studentName, bookName, issueDate}) => {
+export const issueNewBookService = async ({studentName, issueDate,ISBN}) => {
 
-    const newIssuedBook = new Issuedbook({studentName, bookName, issueDate, returned: false});
+    const book = await Book.findOne({ISBN});
+    const bookname = book.name;
+    const newIssuedBook = new Issuedbook({studentName,bookName: bookname, issueDate, returned: false,ISBN:ISBN});
     await newIssuedBook.save();
 }
 
 
-export const returnBookService = async ({studentName, bookName, returnDate}) => {
+export const returnBookService = async ({studentName, ISBN, returnDate}) => {
 
-    const issuedBook = await Issuedbook.findOne({studentName: studentName, bookName: bookName, returned: false});
-    console.log(issuedBook);
+    const issuedBook = await Issuedbook.findOne({studentName: studentName, ISBN: ISBN, returned: false});
     issuedBook.returned = true;
     issuedBook.returnDate = returnDate;
-
     await issuedBook.save();
 }

@@ -71,6 +71,7 @@ export default function IssuedBooks() {
             <tr>
               <th>Book Name</th>
               <th>Student Name</th>
+              <th>ISBN Number</th>
               <th>Issue Date</th>
               <th>Actions</th>
             </tr>
@@ -100,7 +101,9 @@ export default function IssuedBooks() {
                 <tr key={item._id}>
                   <td>{item.bookName}</td>
                   <td>{item.studentName}</td>
-                  <td>{item.issueDate}</td>
+                  <td>{item.ISBN || "-"} </td>
+                  <td>{new Date(item.issueDate).toLocaleDateString()}</td>
+                  
 
                   <td>
                     <button className="view-btn">

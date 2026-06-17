@@ -4,7 +4,7 @@ import axios from "axios";
 export default function IssueNewBook() {
   const [formData, setFormData] = useState({
     studentName: "",
-    bookName: "",
+    ISBN:"",
     issueDate: "",
   });
 
@@ -22,19 +22,14 @@ export default function IssueNewBook() {
       setLoading(true);
 
       // Convert YYYY-MM-DD -> DDMMYYYY number
-      const [year, month, day] =
-        formData.issueDate.split("-");
-
-      const issuedDate = Number(
-        `${day}${month}${year}`
-      );
+      
 
       await axios.post(
         "http://localhost:3000/books/issued",
         {
           studentName: formData.studentName,
-          bookName: formData.bookName,
-          issuedDate,
+          ISBN:formData.ISBN,
+          issuedDate : formData.issueDate,
         }
       );
 
@@ -42,7 +37,7 @@ export default function IssueNewBook() {
 
       setFormData({
         studentName: "",
-        bookName: "",
+        ISBN:"",
         issueDate: "",
       });
     } catch (error) {
@@ -69,9 +64,7 @@ export default function IssueNewBook() {
 
           <input
             type="text"
-            name="studentName"
-            value={formData.studentName}
-            onChange={handleChange}
+            name="studentName" value={formData.studentName} onChange={handleChange}
             className="student-input"
           />
         </div>
@@ -79,18 +72,17 @@ export default function IssueNewBook() {
         <div className="student-grid">
           <div>
             <label className="student-label">
-              Book Name
+              ISBN Number
             </label>
 
             <input
-              type="text"
-              name="bookName"
-              value={formData.bookName}
+              type="number"
+              name="ISBN"
+              value={formData.ISBN}
               onChange={handleChange}
               className="student-input"
             />
           </div>
-
           <div>
             <label className="student-label">
               Issue Date

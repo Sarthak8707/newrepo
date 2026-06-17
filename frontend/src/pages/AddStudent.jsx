@@ -6,6 +6,7 @@ export default function AddStudent() {
     name: "",
     email: "",
     phoneNumber: "",
+    dob:"",
     about: "",
   });
 
@@ -13,8 +14,7 @@ export default function AddStudent() {
 
   function handleChange(e) {
     setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
+      ...prev, [e.target.name]: e.target.value,
     }));
   }
 
@@ -28,6 +28,7 @@ export default function AddStudent() {
           name: formData.name,
           email: formData.email,
           phoneNumber: formData.phoneNumber,
+          dob:formData.dob,
           about: formData.about,
         }
       );
@@ -102,6 +103,24 @@ export default function AddStudent() {
               className="student-input"
             />
           </div>
+
+
+          <div>
+            <label className="student-dob">
+              Date Of Birth 
+            </label>
+
+            <input
+              type="date"
+              name="dob"
+              value={formData.dob}
+              onChange={handleChange}
+              
+              className="student-input"
+            />
+          </div>
+          
+
         </div>
 
         <div className="student-about-section">

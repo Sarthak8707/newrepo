@@ -23,6 +23,9 @@ function EyeIcon() {
     </svg>
   );
 }
+const toLocal = (date)=>{
+  const localDate = new Date(date)
+}
 
 export default function StudentsList() {
   const navigate = useNavigate();
@@ -72,7 +75,9 @@ export default function StudentsList() {
               <th>Student Name</th>
               <th>Email Address</th>
               <th>Mobile Number</th>
+              <th>DOB</th>
               <th>About</th>
+              <th>Registered On</th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -104,8 +109,11 @@ export default function StudentsList() {
                   <td>{student.email}</td>
 
                   <td>{student.phoneNumber}</td>
-
+                  <td>{new Date(student.dob).toLocaleDateString()}</td>
                   <td>{student.about}</td>
+
+                  <td>{new Date(student.createdOn).toLocaleDateString()}</td>
+                 
 
                   <td>
                     <button className="view-btn">

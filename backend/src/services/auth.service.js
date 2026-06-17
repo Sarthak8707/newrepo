@@ -2,6 +2,7 @@ import { User } from "../db/schema.js"
 import { signToken } from "../utils/jwt.js";
 import { comparePassword, hashPassword } from "../utils/password.js";
 
+
 export const registerService = async ({email, password, phoneNumber, role}) => {
 
     
@@ -10,7 +11,8 @@ export const registerService = async ({email, password, phoneNumber, role}) => {
     if(user){
         const error = new Error("User already exists");
         error.statusCode = 409;
-        throw error;
+        throw new Error("");
+         error;
     }
 
     const hashedPassword = await hashPassword(password);
@@ -22,9 +24,7 @@ export const registerService = async ({email, password, phoneNumber, role}) => {
     return {msg: "Done"};
     
     
-
 }
-
 export const loginService = async({email, password}) => {
 
 

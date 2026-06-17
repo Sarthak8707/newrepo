@@ -27,16 +27,28 @@ const StudentSchema = new mongoose.Schema({
   email: String,
   about : String,
   phoneNumber: Number,
+  dob:{
+    type: Date
+  },
+  createdOn:{
+    type:Date
+   // default: Date.now
+  },
 
 });
 
 const IssuedBookSchema = new mongoose.Schema({
 
   studentName: String,
+  ISBN:Number,
   bookName: String,
-  issueDate: Number,
+  issueDate: {
+    type:Date
+  },
   returned: Boolean,
-  returnDate: Number
+  returnDate: {
+    type:Date
+  }
 })
 
 

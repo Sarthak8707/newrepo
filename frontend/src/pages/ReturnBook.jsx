@@ -6,6 +6,7 @@ export default function ReturnBook() {
   const [bookData, setBookData] = useState({
     studentName: "",
     bookName: "",
+    ISBN:0,
     returnDate: "",
   });
 
@@ -35,10 +36,10 @@ export default function ReturnBook() {
         {
           data: {
             studentName: bookData.studentName,
-            bookName: bookData.bookName,
-            returnDate: formatReturnDate(
+            ISBN:bookData.ISBN,
+            returnDate: 
               bookData.returnDate
-            ),
+            ,
           },
         }
       );
@@ -89,16 +90,16 @@ export default function ReturnBook() {
         <div className="return-row">
           <div className="return-form-group">
             <label className="return-label">
-              Book Name
+              Book ISBN
             </label>
 
             <input
-              type="text"
-              name="bookName"
-              value={bookData.bookName}
+              type="number"
+              name="ISBN"
+              value={bookData.ISBN}
               onChange={handleChange}
               className="return-input"
-              placeholder="Enter book name"
+              placeholder="Enter book ISBN"
             />
           </div>
 
